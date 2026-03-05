@@ -1,0 +1,24 @@
+<%- include("../partials/header") %>
+
+<h2>All Tasks</h2>
+
+<form method="GET" action="/tasks">
+  <input type="text" name="search" placeholder="Search by title">
+  <select name="status">
+    <option value="">All</option>
+    <option value="pending">Pending</option>
+    <option value="completed">Completed</option>
+  </select>
+  <button>Filter</button>
+</form>
+
+<ul>
+  <% tasks.forEach(task => { %>
+    <li>
+      <a href="/tasks/<%= task.id %>"><%= task.title %></a>
+      (<%= task.status %>)
+    </li>
+  <% }) %>
+</ul>
+
+<%- include("../partials/footer") %>
